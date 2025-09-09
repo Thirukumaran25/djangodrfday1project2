@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Book{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6 text-gray-800">Add New Book</h1>
+<form method="post" class="space-y-4">
+    {% csrf_token %}
+    {{ form.as_p }}  
+    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+        Add Book
+    </button>
+</form>
+<a href="{% url 'book_list' %}" class="mt-4 inline-block text-indigo-600 hover:text-indigo-800">Back to Book List</a>
+{% endblock %}
